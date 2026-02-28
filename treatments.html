@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Treatments - Arjun Health Care Center</title>
+    <link rel="icon" type="image/png" href="arjun.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .treatments-page {
+            min-height: 100vh;
+            padding: 100px 20px 50px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateX(-5px);
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 1.2rem 3rem 1.2rem 1.5rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+        .search-box input::placeholder {
+            color: var(--light);
+        }
+        .search-box i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="arjun.jpg" alt="Arjun" class="logo-img">
+                <span class="logo-text"><span class="logo-arjun">Doctor</span> <span class="logo-health">Akhtar</span> <span class="logo-center">Health Care</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="treatments.html">Treatments</a></li>
+                <li><a href="index.html#availability">Schedule</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#appointment" class="btn-primary">Book Appointment</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="treatments-page">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <h1 class="section-title">All Treatments & Diseases (300+)</h1>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for a disease or treatment...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="chronic">Chronic Diseases</button>
+                <button class="filter-btn" data-category="infectious">Infectious</button>
+                <button class="filter-btn" data-category="mental">Mental Health</button>
+                <button class="filter-btn" data-category="skin">Skin Conditions</button>
+                <button class="filter-btn" data-category="cardiac">Heart & Blood</button>
+                <button class="filter-btn" data-category="respiratory">Respiratory</button>
+                <button class="filter-btn" data-category="digestive">Digestive</button>
+            </div>
+
+            <div class="diseases-grid" id="diseasesGrid">
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Diabetes (Sugar)</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic cardiac">
+                    <i class="fas fa-heart"></i>
+                    <h4>Blood Pressure</h4>
+                </div>
+                <div class="disease-card glass" data-category="respiratory">
+                    <i class="fas fa-lungs"></i>
+                    <h4>Asthma</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-bone"></i>
+                    <h4>Joint Pain</h4>
+                </div>
+                <div class="disease-card glass" data-category="skin">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h4>Skin Diseases</h4>
+                </div>
+                <div class="disease-card glass" data-category="digestive">
+                    <i class="fas fa-stomach"></i>
+                    <h4>Stomach Problems</h4>
+                </div>
+                <div class="disease-card glass" data-category="digestive">
+                    <i class="fas fa-liver"></i>
+                    <h4>Liver Issues</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-kidneys"></i>
+                    <h4>Kidney Problems</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-head-side-virus"></i>
+                    <h4>Migraine</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-disease"></i>
+                    <h4>Thyroid</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-allergies"></i>
+                    <h4>Allergy</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-tired"></i>
+                    <h4>Weakness / Fatigue</h4>
+                </div>
+                <div class="disease-card glass" data-category="mental">
+                    <i class="fas fa-brain"></i>
+                    <h4>Anxiety</h4>
+                </div>
+                <div class="disease-card glass" data-category="mental">
+                    <i class="fas fa-head-side-cough"></i>
+                    <h4>Depression</h4>
+                </div>
+                <div class="disease-card glass" data-category="infectious">
+                    <i class="fas fa-temperature-high"></i>
+                    <h4>Fever</h4>
+                </div>
+                <div class="disease-card glass" data-category="infectious">
+                    <i class="fas fa-virus"></i>
+                    <h4>Viral Infections</h4>
+                </div>
+                <div class="disease-card glass" data-category="infectious">
+                    <i class="fas fa-bacteria"></i>
+                    <h4>Bacterial Infections</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-weight"></i>
+                    <h4>Obesity</h4>
+                </div>
+                <div class="disease-card glass" data-category="mental">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Eating Disorders</h4>
+                </div>
+                <div class="disease-card glass" data-category="mental">
+                    <i class="fas fa-bed"></i>
+                    <h4>Insomnia</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-eye"></i>
+                    <h4>Eye Problems</h4>
+                </div>
+                <div class="disease-card glass" data-category="infectious">
+                    <i class="fas fa-ear"></i>
+                    <h4>Ear Infections</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-tooth"></i>
+                    <h4>Dental Issues</h4>
+                </div>
+                <div class="disease-card glass" data-category="infectious">
+                    <i class="fas fa-throat"></i>
+                    <h4>Throat Infections</h4>
+                </div>
+                <div class="disease-card glass" data-category="respiratory">
+                    <i class="fas fa-head-side-mask"></i>
+                    <h4>Sinusitis</h4>
+                </div>
+                <div class="disease-card glass" data-category="respiratory">
+                    <i class="fas fa-lungs-virus"></i>
+                    <h4>Bronchitis</h4>
+                </div>
+                <div class="disease-card glass" data-category="respiratory infectious">
+                    <i class="fas fa-lungs"></i>
+                    <h4>Pneumonia</h4>
+                </div>
+                <div class="disease-card glass" data-category="cardiac chronic">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Heart Disease</h4>
+                </div>
+                <div class="disease-card glass" data-category="cardiac chronic">
+                    <i class="fas fa-dna"></i>
+                    <h4>Cholesterol</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-bone"></i>
+                    <h4>Arthritis</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-bone"></i>
+                    <h4>Osteoporosis</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-spine"></i>
+                    <h4>Back Pain</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-neck"></i>
+                    <h4>Neck Pain</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <h4>Carpal Tunnel</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-running"></i>
+                    <h4>Sports Injuries</h4>
+                </div>
+                <div class="disease-card glass" data-category="skin">
+                    <i class="fas fa-burn"></i>
+                    <h4>Burns</h4>
+                </div>
+                <div class="disease-card glass" data-category="skin">
+                    <i class="fas fa-band-aid"></i>
+                    <h4>Wounds</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-brain"></i>
+                    <h4>Alzheimer's</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-brain"></i>
+                    <h4>Parkinson's</h4>
+                </div>
+                <div class="disease-card glass" data-category="chronic">
+                    <i class="fas fa-head-side-virus"></i>
+                    <h4>Epilepsy</h4>
+                </div>
+            </div>
+
+            <div class="treatment-types" style="margin-top: 3rem;">
+                <div class="treatment-badge glass">
+                    <i class="fas fa-pills"></i> Allopathic = Local Treatment in Multan
+                </div>
+                <div class="treatment-badge glass">
+                    <i class="fas fa-leaf"></i> Homeopathic = International Treatment
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <h3><i class="fas fa-heartbeat"></i> <span class="logo-arjun">Arjun</span> <span class="logo-health">Health Care</span> <span class="logo-center">Center</span></h3>
+                    <p>Providing quality allopathic medical care in Multan and homeopathic treatment worldwide.</p>
+                    <div class="footer-doctor">
+                        <i class="fas fa-user-md"></i>
+                        <span>Dr. Akhtar, MBBS</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-link"></i> Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="treatments.html"><i class="fas fa-chevron-right"></i> Treatments</a></li>
+                        <li><a href="index.html#availability"><i class="fas fa-chevron-right"></i> Schedule</a></li>
+                        <li><a href="index.html#appointment"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-address-book"></i> Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Lafala Commercial Center, Multan</li>
+                        <li><i class="fas fa-phone"></i> 03488628969</li>
+                        <li><i class="fas fa-phone"></i> 03187296408</li>
+                        <li><i class="fas fa-envelope"></i> arjundayaram97@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Tuesday Only</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Arjun Health Care Center - Medical Healthcare Multan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const diseaseCards = document.querySelectorAll('.disease-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            diseaseCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                diseaseCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category.includes(category)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
